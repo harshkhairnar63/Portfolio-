@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Harshwardhan Khairnar — Connect the Nodes</title>
+  <meta name="description" content="Portfolio of Harshwardhan Rahul Khairnar — agentic AI engineer. Building intelligent systems, node by node." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- WebGL canvas (fixed, full-bleed) -->
+  <canvas id="scene"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- Top bar -->
+  <header class="topbar">
+    <a href="#hero" class="logotype">HK<span class="accent">.</span></a>
+    <div class="topbar__actions">
+      <button class="btn btn--ghost resume-download" type="button">Resume &#8595;</button>
+      <a href="mailto:harshwardhan.khairnar@example.com" class="btn btn--cta">Get in touch</a>
+    </div>
+  </header>
+
+  <!-- Side dot nav + progress -->
+  <nav class="sidenav" aria-label="Section navigation">
+    <div class="sidenav__progress"><span id="progress">0%</span></div>
+    <ul>
+      <li><a href="#hero" data-dot="hero" aria-label="Hero"></a></li>
+      <li><a href="#offer" data-dot="offer" aria-label="Offer"></a></li>
+      <li><a href="#process" data-dot="process" aria-label="Process"></a></li>
+      <li><a href="#work" data-dot="work" aria-label="Work"></a></li>
+      <li><a href="#statement" data-dot="statement" aria-label="Statement"></a></li>
+      <li><a href="#cta" data-dot="cta" aria-label="Contact"></a></li>
+      <li><a href="#footer" data-dot="footer" aria-label="Footer"></a></li>
+    </ul>
+  </nav>
+
+  <main>
+
+    <!-- 1. HERO -->
+    <section class="section section--hero" id="hero" data-section="hero">
+      <p class="eyebrow reveal">Agentic AI Engineer</p>
+      <h1 class="hero-name reveal">Harshwardhan<br />Rahul Khairnar</h1>
+      <p class="display display--hero reveal">CONNECT<span class="accent">.</span></p>
+      <p class="lede reveal">I build agentic AI systems that turn scattered data into living intelligence — node by node.</p>
+      <div class="scroll-cue reveal">
+        <span>Scroll to start</span>
+        <div class="scroll-cue__line"></div>
+      </div>
+    </section>
+
+    <!-- 2. OFFER -->
+    <section class="section" id="offer" data-section="offer">
+      <p class="eyebrow reveal">The offer</p>
+      <h2 class="display display--md reveal">BUILD<br />INTELLIGENCE</h2>
+      <p class="lede reveal">Production-ready AI assistants, computer vision pipelines and full-stack tooling — designed to reason, remember and act.</p>
+      <ul class="tags reveal">
+        <li>Python</li><li>LangGraph</li><li>LangChain</li><li>Groq LLMs</li>
+        <li>RAG</li><li>MCP</li><li>OpenCV</li><li>FastAPI</li><li>Java</li>
+      </ul>
+    </section>
+
+    <!-- 3. PROCESS -->
+    <section class="section" id="process" data-section="process">
+      <p class="eyebrow reveal">The process</p>
+      <h2 class="display display--md reveal">NODE BY NODE</h2>
+      <p class="lede reveal">Signal from noise. State from chaos. Every workflow a graph — designed, checkpointed, observed.</p>
+      <div class="process-steps">
+        <div class="step reveal"><span class="step__num">01</span><h3>Map the graph</h3><p>Stateful architecture. Conditional workflows. Tool calling.</p></div>
+        <div class="step reveal"><span class="step__num">02</span><h3>Wire the tools</h3><p>Search, weather, APIs — real-time integration, streamed responses.</p></div>
+        <div class="step reveal"><span class="step__num">03</span><h3>Watch it think</h3><p>LangSmith observability. SQLite checkpointing. Persistent memory.</p></div>
+      </div>
+    </section>
+
+    <!-- 4. WORK CARDS -->
+    <section class="section" id="work" data-section="work">
+      <p class="eyebrow reveal">Selected nodes</p>
+      <h2 class="display display--md reveal">THE NETWORK</h2>
+      <div class="cards">
+        <article class="card reveal" data-project="lumoro" tabindex="0" role="button" aria-haspopup="dialog">
+          <p class="card__label">AI Assistant</p>
+          <h3>Lumoro</h3>
+          <p>Production-ready agentic chatbot — LangGraph orchestration, persistent multi-thread memory, real-time tools, streamed reasoning.</p>
+          <span class="card__more">Click for details →</span>
+        </article>
+        <article class="card reveal" data-project="livestock" tabindex="0" role="button" aria-haspopup="dialog">
+          <p class="card__label">Computer Vision</p>
+          <h3>Livestock Breed Classifier</h3>
+          <p>Indian cattle &amp; buffalo breed identification — DCT normalization, histogram equalization, region-growing segmentation.</p>
+          <span class="card__more">Click for details →</span>
+        </article>
+        <article class="card reveal" data-project="edge" tabindex="0" role="button" aria-haspopup="dialog">
+          <p class="card__label">Research</p>
+          <h3>Edge Computing Review</h3>
+          <p>Published literature review of 80+ sources — the shift from cloud-centric to decentralized edge architectures.</p>
+          <span class="card__more">Click for details →</span>
+        </article>
+      </div>
+      <div class="creds reveal">
+        <div class="cred"><span>B.Tech Computer Engineering</span><span>MPSTME, NMIMS · 2024–2027</span></div>
+        <div class="cred"><span>Diploma — K.K. Wagh Polytechnic</span><span>MSBTE 84.5% · 2021–2024</span></div>
+        <div class="cred"><span>Web App Dev Intern — R3 Systems</span><span>Java · Servlets · JSP · JDBC · 2023</span></div>
+        <div class="cred"><span>IIT Web Programming Workshop</span><span>Scalable architecture · Responsive design</span></div>
+      </div>
+    </section>
+
+    <!-- 5. STATEMENT -->
+    <section class="section section--statement" id="statement" data-section="statement">
+      <p class="eyebrow reveal">The point</p>
+      <blockquote class="statement reveal">“Anyone can call a model.<br />I build the <span class="accent">graph</span> that makes it think.”</blockquote>
+    </section>
+
+    <!-- 6. FINAL CTA -->
+    <section class="section section--cta" id="cta" data-section="cta">
+      <p class="eyebrow reveal">Next node</p>
+      <h2 class="display display--md reveal">LET&rsquo;S LINK</h2>
+      <p class="lede reveal">Have a system that needs to reason? Add me to your graph.</p>
+      <div class="cta-actions reveal">
+        <a href="mailto:harshwardhan.khairnar@example.com" class="btn btn--cta btn--lg">Get in touch</a>
+        <button class="btn btn--ghost btn--lg resume-download" type="button">Download Resume &#8595;</button>
+      </div>
+    </section>
+
+    <!-- 7. FOOTER -->
+    <footer class="section section--footer" id="footer" data-section="footer">
+      <p class="footer__line reveal">Every node, connected<span class="accent">.</span></p>
+      <div class="footer__grid reveal">
+        <div class="footer__col">
+          <p class="eyebrow">Sections</p>
+          <a href="#hero">Connect</a>
+          <a href="#offer">Build Intelligence</a>
+          <a href="#process">Node by Node</a>
+          <a href="#work">The Network</a>
+          <a href="#cta">Let&rsquo;s Link</a>
+        </div>
+        <div class="footer__col">
+          <p class="eyebrow">Elsewhere</p>
+          <a href="https://github.com" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="mailto:harshwardhan.khairnar@example.com">Email</a>
+        </div>
+      </div>
+      <p class="footer__credit">© 2026 Harshwardhan Khairnar — designed &amp; built node by node.</p>
+    </footer>
+
+  </main>
+
+  <!-- Project detail modal -->
+  <div class="modal" id="project-modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal__backdrop" data-modal-close></div>
+    <div class="modal__panel">
+      <button class="modal__close" data-modal-close aria-label="Close">&times;</button>
+      <p class="modal__label"></p>
+      <h3 class="modal__title"></h3>
+      <div class="modal__body"></div>
+    </div>
+  </div>
+
+  <!-- GSAP -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+
+  <!-- jsPDF (resume download) -->
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+
+  <!-- Three.js via import map -->
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+  </script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
