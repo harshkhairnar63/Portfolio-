@@ -39,16 +39,32 @@
   <main>
 
     <!-- 1. HERO -->
-    <section class="section section--hero" id="hero" data-section="hero">
-      <p class="eyebrow reveal">Agentic AI Engineer</p>
-      <h1 class="hero-name reveal">Harshwardhan<br />Rahul Khairnar</h1>
-      <p class="display display--hero reveal">CONNECT<span class="accent">.</span></p>
-      <p class="lede reveal">I build agentic AI systems that turn scattered data into living intelligence — node by node.</p>
-      <div class="scroll-cue reveal">
-        <span>Scroll to start</span>
-        <div class="scroll-cue__line"></div>
-      </div>
-    </section>
+    <!-- 1. HERO -->
+<section class="section section--hero" id="hero" data-section="hero">
+  <p class="eyebrow reveal">Agentic AI Engineer</p>
+
+  <div class="hero__headline reveal">
+    <div class="hero__name-block">
+      <h1 class="hero-name">Harshwardhan<br />Rahul Khairnar</h1>
+      <p class="display display--hero">CONNECT<span class="accent">.</span></p>
+    </div>
+    <div class="hero__portrait">
+      <img
+        src="images/profile.jpg"
+        alt="Harshwardhan Khairnar"
+        loading="eager"
+        onerror="this.style.display='none'; this.parentElement.classList.add('is-error');"
+      />
+    </div>
+  </div>
+
+  <p class="lede reveal">I build agentic AI systems that turn scattered data into living intelligence — node by node.</p>
+
+  <div class="scroll-cue reveal">
+    <span>Scroll to start</span>
+    <div class="scroll-cue__line"></div>
+  </div>
+</section>
 
     <!-- 2. OFFER -->
     <section class="section" id="offer" data-section="offer">
@@ -76,7 +92,7 @@
     <!-- 4. WORK CARDS -->
     <section class="section" id="work" data-section="work">
       <p class="eyebrow reveal">Selected nodes</p>
-      <h2 class="display display--md reveal">THE NETWORK</h2>
+      <h2 class="display display--md reveal">My Projects</h2>
       <div class="cards">
         <article class="card reveal" data-project="lumoro" tabindex="0" role="button" aria-haspopup="dialog">
           <p class="card__label">AI Assistant</p>
@@ -85,9 +101,9 @@
           <span class="card__more">Click for details →</span>
         </article>
         <article class="card reveal" data-project="livestock" tabindex="0" role="button" aria-haspopup="dialog">
-          <p class="card__label">Computer Vision</p>
-          <h3>Livestock Breed Classifier</h3>
-          <p>Indian cattle &amp; buffalo breed identification — DCT normalization, histogram equalization, region-growing segmentation.</p>
+          <p class="card__label">AI Application</p>
+          <h3>AI Resume Optimizer</h3>
+          <p>Analyzed resume content and provided optimization suggestions — NLP processing, keyword extraction, and semantic analysis.</p>
           <span class="card__more">Click for details →</span>
         </article>
         <article class="card reveal" data-project="edge" tabindex="0" role="button" aria-haspopup="dialog">

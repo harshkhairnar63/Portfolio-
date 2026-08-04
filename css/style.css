@@ -2,7 +2,7 @@
   --bg: #ffffff;
   --bg-soft: #f5f5f7;
   --ink: #000000;
-  --ink-dim: #6e6e73;
+  --ink-dim: #4a4a52;        /* darker for readability */
   --accent: #000000;
   --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', 'Segoe UI', Roboto, Arial, sans-serif;
   --font-body: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', Roboto, Arial, sans-serif;
@@ -16,8 +16,8 @@ body {
   background: var(--bg);
   color: var(--ink);
   font-family: var(--font-body);
-  font-weight: 300;
-  line-height: 1.6;
+  font-weight: 400;           /* was 300 — now more readable */
+  line-height: 1.65;          /* was 1.6 — slightly more open */
   overflow-x: hidden;
 }
 
@@ -180,46 +180,147 @@ main { position: relative; z-index: 2; }
   letter-spacing: -0.05em;
   line-height: 0.95;
   text-transform: uppercase;
+  text-wrap: balance;       /* prevents awkward orphans */
 }
 
 .display--md { font-size: clamp(2.6rem, 8vw, 6.5rem); }
 
 .lede {
-  max-width: 34rem;
+  max-width: 38rem;         /* slightly wider */
   margin-top: 1.6rem;
-  font-size: 1.1rem;
+  font-size: 1.15rem;       /* slightly larger */
+  line-height: 1.75;        /* more breathable */
   color: var(--ink-dim);
+  text-wrap: pretty;
 }
 
 /* ---------- Hero ---------- */
 .section--hero { align-items: flex-start; }
 
-.scroll-cue {
-  position: absolute;
-  bottom: 3rem;
-  left: 8vw;
+/* ---------- Hero layout ---------- */
+/* ---------- Hero layout ---------- */
+.hero__headline {
   display: flex;
   align-items: center;
-  gap: 1rem;
-  font-size: 0.72rem;
-  letter-spacing: 0.25em;
+  justify-content: flex-start;
+  gap: 2rem;
+  flex-wrap: wrap;
+  width: 100%;
+  max-width: 100%;
+}
+
+.hero__name-block {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* ---------- Portrait (large + floating animation) ---------- */
+.hero__portrait {
+  position: relative;
+  flex-shrink: 0;
+  width: 360px;
+  height: 430px;
+  border-radius: 32px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  background: linear-gradient(135deg, #f2f2f5 0%, #e4e4e9 100%);
+  box-shadow:
+    0 30px 70px rgba(0, 0, 0, 0.16),
+    0 0 0 1px rgba(0, 0, 0, 0.05);
+  animation: portraitFloat 6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.hero__portrait.is-error::after {
+  content: "Photo";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--ink-dim);
+  color: #9a9aa0;
 }
 
-.scroll-cue__line {
-  width: 1px;
-  height: 48px;
-  background: linear-gradient(to bottom, var(--accent), transparent);
-  animation: cue 2s ease-in-out infinite;
-  transform-origin: top;
+.hero__portrait img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 15%;
+  filter: grayscale(20%) contrast(1.05);
+  transition: transform 0.6s ease, filter 0.6s ease;
 }
 
-@keyframes cue {
-  0%, 100% { transform: scaleY(0.4); opacity: 0.4; }
-  50% { transform: scaleY(1); opacity: 1; }
+.hero__portrait:hover {
+  animation-play-state: paused;
 }
 
+.hero__portrait:hover img {
+  transform: scale(1.06);
+  filter: grayscale(0%) contrast(1.05);
+}
+
+@keyframes portraitFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-12px) rotate(0.6deg);
+  }
+  50% {
+    transform: translateY(-5px) rotate(-0.4deg);
+  }
+  75% {
+    transform: translateY(-14px) rotate(0.4deg);
+  }
+}
+
+@media (max-width: 1100px) {
+  .hero__portrait {
+    width: 300px;
+    height: 355px;
+  }
+}
+
+@media (max-width: 900px) {
+  .hero__portrait {
+    width: 240px;
+    height: 285px;
+  }
+}
+
+@media (max-width: 720px) {
+  .topbar { padding: 1rem 1.4rem; }
+  .section { padding: 6rem 7vw; }
+  .sidenav { right: 0.8rem; }
+  .sidenav__progress { display: none; }
+  .footer__grid { gap: 3rem; }
+
+  .hero__headline {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    gap: 1.6rem;
+  }
+
+  .hero__portrait {
+    width: 100%;
+    max-width: 340px;
+    height: 400px;
+    border-radius: 24px;
+    align-self: flex-start;
+  }
+
+  .hero-name {
+    font-size: clamp(2.4rem, 12vw, 4.2rem);
+  }
+}
 /* ---------- Tags ---------- */
 .tags {
   list-style: none;
@@ -263,7 +364,11 @@ main { position: relative; z-index: 2; }
   letter-spacing: -0.01em;
 }
 
-.step p { color: var(--ink-dim); font-size: 0.92rem; }
+.step p {
+  color: var(--ink-dim);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
 
 /* ---------- Cards ---------- */
 .cards {
@@ -304,7 +409,11 @@ main { position: relative; z-index: 2; }
   margin-bottom: 0.7rem;
 }
 
-.card p { color: var(--ink-dim); font-size: 0.92rem; }
+.card p {
+  color: var(--ink-dim);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
 
 /* ---------- Credentials strip ---------- */
 .creds {
@@ -319,7 +428,8 @@ main { position: relative; z-index: 2; }
   gap: 0.5rem;
   padding: 1rem 0;
   border-bottom: 1px solid rgba(0, 0, 0, 0.1);
-  font-size: 0.88rem;
+  font-size: 0.95rem;
+  line-height: 1.5;
 }
 
 .cred span:last-child { color: var(--ink-dim); }
@@ -332,8 +442,9 @@ main { position: relative; z-index: 2; }
   font-weight: 500;
   font-size: clamp(1.8rem, 4.5vw, 3.4rem);
   letter-spacing: -0.02em;
-  line-height: 1.25;
-  max-width: 20ch;
+  line-height: 1.3;          /* slightly more open */
+  max-width: 22ch;           /* tighter for balance */
+  text-wrap: balance;
 }
 
 /* ---------- CTA ---------- */
@@ -354,6 +465,7 @@ main { position: relative; z-index: 2; }
   font-weight: 700;
   letter-spacing: -0.04em;
   margin-bottom: 3.5rem;
+  text-wrap: balance;
 }
 
 .footer__grid {
@@ -389,15 +501,6 @@ main { position: relative; z-index: 2; }
 /* ---------- Reveal defaults (animated by GSAP) ---------- */
 .reveal { opacity: 0; transform: translateY(40px); }
 
-/* ---------- Responsive ---------- */
-@media (max-width: 720px) {
-  .topbar { padding: 1rem 1.4rem; }
-  .section { padding: 6rem 7vw; }
-  .sidenav { right: 0.8rem; }
-  .sidenav__progress { display: none; }
-  .footer__grid { gap: 3rem; }
-}
-
 /* ---------- Hero name ---------- */
 .hero-name {
   font-family: var(--font-display);
@@ -413,6 +516,7 @@ main { position: relative; z-index: 2; }
   -webkit-text-fill-color: transparent;
   color: transparent;
   animation: shimmer 5s ease-in-out infinite;
+  text-wrap: balance;
 }
 
 @keyframes shimmer {
@@ -514,9 +618,15 @@ main { position: relative; z-index: 2; }
   font-size: 1.9rem;
   letter-spacing: -0.02em;
   margin-bottom: 1.2rem;
+  text-wrap: balance;
 }
 
-.modal__body p { color: var(--ink-dim); font-size: 0.95rem; margin-bottom: 1rem; }
+.modal__body p {
+  color: var(--ink-dim);
+  font-size: 0.98rem;
+  line-height: 1.75;
+  margin-bottom: 1rem;
+}
 
 .modal__body h4 {
   font-family: var(--font-display);
@@ -530,7 +640,8 @@ main { position: relative; z-index: 2; }
 
 .modal__body li {
   color: var(--ink-dim);
-  font-size: 0.92rem;
+  font-size: 0.95rem;
+  line-height: 1.7;
   padding: 0.35rem 0 0.35rem 1.2rem;
   position: relative;
 }
@@ -564,4 +675,29 @@ main { position: relative; z-index: 2; }
   .reveal { opacity: 1; transform: none; }
   .scroll-cue__line { animation: none; }
   .hero-name { animation: none; }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 720px) {
+  .topbar { padding: 1rem 1.4rem; }
+  .section { padding: 6rem 7vw; }
+  .sidenav { right: 0.8rem; }
+  .sidenav__progress { display: none; }
+  .footer__grid { gap: 3rem; }
+
+  .hero__headline {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    gap: 1.5rem;
+  }
+
+  .hero__portrait {
+    width: 115px;
+    height: 135px;
+    border-radius: 16px;
+  }
+
+  .hero-name {
+    font-size: clamp(2.6rem, 13vw, 4rem);
+  }
 }

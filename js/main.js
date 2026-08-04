@@ -248,18 +248,18 @@ const PROJECTS = {
       <div class="modal__tags"><span>Python</span><span>LangGraph</span><span>LangChain</span><span>Groq LLMs</span><span>Streamlit</span><span>SQLite</span><span>LangSmith</span></div>`,
   },
   livestock: {
-    label: 'Computer Vision \u00b7 Machine Learning',
-    title: 'Indian Livestock Breed Classifier',
+    label: 'AI Application \u00b7 NLP',
+    title: 'AI Resume Optimizer',
     body: `
-      <p>An AI-driven classification system identifying Indian cattle and buffalo breeds to support automated livestock management, using specialized image processing to isolate physiological features from complex photographic data.</p>
+      <p>An AI-powered tool for analyzing and optimizing resumes, providing actionable insights to improve candidate matching and hiring outcomes.</p>
       <h4>Highlights</h4>
       <ul>
-        <li>Optimized data normalization with Discrete Cosine Transform (DCT) and Histogram Equalization, improving classification accuracy in initial testing</li>
-        <li>Morphological operations and region-growing segmentation to precisely isolate breed-specific features</li>
-        <li>Demonstrates end-to-end proficiency in machine learning and computer vision pipelines</li>
+        <li>Utilized natural language processing techniques for comprehensive resume analysis</li>
+        <li>Implemented keyword extraction and semantic analysis for actionable optimization suggestions</li>
+        <li>Demonstrates end-to-end proficiency in building AI-powered applications</li>
       </ul>
       <h4>Stack</h4>
-      <div class="modal__tags"><span>Python</span><span>OpenCV</span><span>Image Processing</span><span>DCT</span><span>Segmentation</span><span>Machine Learning</span></div>`,
+      <div class="modal__tags"><span>Python</span><span>Flask</span><span>PDFPlumber</span><span>Resume Analysis</span> <span>LangGraph</span> <span>LangChain</span></div>`,
   },
   edge: {
     label: 'Publication \u00b7 Research',
